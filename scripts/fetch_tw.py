@@ -25,6 +25,9 @@ import sys
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import us_ext  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120"}
 
@@ -276,18 +279,27 @@ def main():
     fmtqik = fetch_fmtqik(today_compact, verbose)
     sources = apply_official(out, fmtqik, mis, session_date, verbose)
 
+    # US extended-hours snapshot (23x5): at 13:43 Taipei the official
+    # overnight session (10:00-17:00 Taipei) has been trading for ~3.5h, so
+    # the TW report can cite near-live US prices — thin liquidity, always
+    # labelled as such downstream. Best-effort: dropped when all fail.
+    us_overnight = us_ext.fetch_snapshots(["QQQ", "SPY", "SOXX", "TSM"])
+    if all("error" in v for v in us_overnight.values()):
+        us_overnight = None
+
     rel = "data/tw_%s.json" % today_compact
     dst = os.path.join(ROOT, rel)
     with open(dst, "w", encoding="utf-8") as f:
         json.dump({"market": "tw", "session_date": session_date,
                    "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00", now_tpe),
-                   "quotes": out, "fmtqik": fmtqik, "sources": sources}, f, ensure_ascii=False, indent=1)
+                   "quotes": out, "fmtqik": fmtqik, "sources": sources,
+                   "us_overnight": us_overnight}, f, ensure_ascii=False, indent=1)
 
     report_dir = os.path.join(ROOT, "reports", "tw", session_date)
     verdict.update(ok=True, session_date=session_date, output=rel,
                    report_exists=os.path.isfile(os.path.join(report_dir, "index.html")),
                    symbol_errors=errors, fmtqik_today=bool(fmtqik.get("today")),
-                   sources=sources, reason=None)
+                   sources=sources, us_overnight=bool(us_overnight), reason=None)
     print(json.dumps(verdict, ensure_ascii=False))
 
 

@@ -7,8 +7,8 @@
 
 | Workflow | cron-job.org 觸發（台北時間） | 涵蓋 |
 |---|---|---|
-| [tw-report.yml](.github/workflows/tw-report.yml) | 週一至週五 13:43 | 台股 13:30 收盤＋13:33 定盤後 |
-| [us-report.yml](.github/workflows/us-report.yml) | 週二至週六 05:33 | 美股收盤（冬令台北 05:00／夏令 04:00 之後） |
+| [tw-report.yml](.github/workflows/tw-report.yml) | 週一至週五 13:43 | 台股 13:30 收盤＋13:33 定盤後＋美股夜盤近即時（23×5 隔夜盤，薄流動性） |
+| [us-report.yml](.github/workflows/us-report.yml) | 週二至週六 05:33 | 美股常規時段收盤（冬令台北 05:00／夏令 04:00 之後）＋盤後快照 |
 | [tw-chips.yml](.github/workflows/tw-chips.yml) | 週一至週五 21:50 | 台股籌碼（三大法人＋資券＋外資期貨部位）靜默寫入系列記憶並自動結案 |
 
 - **唯一觸發**：外部 cron-job.org → `workflow_dispatch` API。GitHub Actions
@@ -33,6 +33,10 @@
    MIS → Yahoo；走勢／日線＝Yahoo。13:43 的 Yahoo `^TWII` 快照曾出現過時值
    （2026-11-11：44,029.53 vs 官方 44,257.15），故台股一律以官方來源 overlay
    並重推漲跌幅、修行走勢端點；任一官方來源失敗自動落到下一層）
+   ＋`scripts/us_ext.py` 美股延長時段快照（23×5）：`includePrePost=true` 的
+   最後一筆延長時段成交 vs 常規收盤，附時段標籤與 `stale` 新鮮度判定——美股
+   報告（05:33）取盤後、台股報告（13:43）取隔夜盤；資料源未供應當前時段點位
+   時一律標 stale 並在生成端整區省略，絕不把上一時段價格當「近即時」呈现
    → 單行 JSON verdict：`ok=false`（來源異常）或 `report_exists=true`（假日／重跑，靜默結束）才繼續
 3. **抓新聞** `scripts/fetch_news.py` — 免金鑰三層來源：
    Google News RSS（骨幹）→ Bing News RSS（異源備援）→ 媒體 RSS（LTN／CNBC／MarketWatch）
@@ -122,3 +126,8 @@ exchangeReport/，其餘變體皆 404；台期所 OpenAPI **必須帶 `/v1/` 前
   會輪詢並自動請求重建，重建窗口內仍未完成才開 Issue 告警
 - Yahoo 對資料中心 IP 偶發限流：fetch 腳本已內建重試；連續失敗會開 Issue 告警
 - Google News RSS 偶發對 runner IP 拒答：有 Bing＋媒體 RSS 兩層備援，全失敗時報告以純數據模式產出
+- 美股 23×5 隔夜盤（台北日間 10:00–17:00）的 5m 點位在 Yahoo chart 的供應狀況尚未長期驗證
+  （2026-12-07 上線首日觀察：週日晚間的隔夜點位未出現在 1d/5d 圖）；`us_ext.py` 以 `stale`
+  標記防呆，未供應時「夜盤」區塊自動省略、報告退回僅引用前夜常規收盤，不會誤標舊價
+- 證交所「個股券商分點」免驗證碼 JSON 端點（BFTSI）已下線：官股行庫護盤指紋暫無官方自動
+  來源，相關敘事僅能引用媒體並標明「分點口徑代理」

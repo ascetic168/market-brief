@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.12] - 2026-12-07
+
+### Added
+
+- US 23×5 extended-hours support (regime live since 2026-12-06 ET): new shared
+  module `scripts/us_ext.py` fetches the latest extended-session trade vs the
+  regular-session close per symbol (Yahoo `includePrePost=true`), labels the
+  session phase (隔夜盤／盤前／常規盤／盤後／維護休息 in Taipei terms), and
+  marks points from a finished session `stale` — Yahoo's 5m charts did not
+  serve the new overnight points on launch day, so the stale guard is what
+  keeps an old price from masquerading as live.
+- fetch_tw: `us_overnight` snapshot (QQQ/SPY/SOXX/TSM) for the 13:43 TW
+  report — during Taipei daytime the official US overnight session
+  (10:00–17:00 Taipei) gives near-live US pricing, incl. the TSM ADR premium
+  context; the whole block is omitted when nothing fresh is available.
+- fetch_us: `extended` snapshot (^GSPC/^IXIC/^SOX/NVDA/TSM) for the 05:33 US
+  report (post-market at run time).
+- gen_report_cloud: digests render the extended blocks with a mandatory
+  薄流動性 caveat; WATCH_EXTRA instructs the LLM that "close" means the
+  16:00 ET regular-session close (liquidity/pricing anchor) and extended-
+  hours numbers must never be mixed with it.
+
+### Changed
+
+- SESSION_LABEL for US reports now reads 美東 16:00 常規時段收盤.
+- CONTEXT.md gains the 23×5 regime background (Taipei-time session table,
+  DST note) and an honesty-clause rule for extended-hours data; AUTOMATION.md
+  schedule table and known-limits updated.
+
 ## [0.2.11] - 2026-12-07
 
 ### Added

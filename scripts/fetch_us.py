@@ -24,6 +24,9 @@ import sys
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import us_ext  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120"}
 
@@ -126,15 +129,22 @@ def main():
         sys.exit(0)
 
     date_compact = session_date.replace("-", "")
+    # Extended-hours snapshot (23x5): at the 05:33 Taipei run this is the
+    # post-market (16:00-20:00 ET). Regular-session closes stay untouched in
+    # `quotes`; `extended` is strictly supplementary, thin-liquidity data.
+    extended = us_ext.fetch_snapshots(["^GSPC", "^IXIC", "^SOX", "NVDA", "TSM"])
+    if all("error" in v for v in extended.values()):
+        extended = None
+
     rel = "data/us_%s.json" % date_compact
     dst = os.path.join(ROOT, rel)
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump({"market": "us", "session_date": session_date, "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00", time.gmtime(time.time() + 8 * 3600)), "quotes": out}, f, ensure_ascii=False, indent=1)
+        json.dump({"market": "us", "session_date": session_date, "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00", time.gmtime(time.time() + 8 * 3600)), "quotes": out, "extended": extended}, f, ensure_ascii=False, indent=1)
 
     report_dir = os.path.join(ROOT, "reports", "us", session_date)
     verdict.update(ok=True, session_date=session_date, output=rel,
                    report_exists=os.path.isfile(os.path.join(report_dir, "index.html")),
-                   symbol_errors=errors, reason=None)
+                   symbol_errors=errors, extended=bool(extended), reason=None)
     print(json.dumps(verdict, ensure_ascii=False))
 
 

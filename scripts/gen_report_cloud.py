@@ -49,7 +49,7 @@ SPARK_SPECS = {
     "tw": [("^TWII", "發行量加權指數", "TWII", "09:00–13:30 台北"), ("2330.TW", "台積電", "2330", "09:00–13:30 台北"), ("2454.TW", "聯發科", "2454", "09:00–13:30 台北")],
 }
 GROUPS_US = {"^VIX": "總體", "^TNX": "總體"}
-SESSION_LABEL = {"us": "美東 16:00 收盤", "tw": "台北 13:30 收盤集合競價（13:33 定盤確認）"}
+SESSION_LABEL = {"us": "美東 16:00 常規時段收盤", "tw": "台北 13:30 收盤集合競價（13:33 定盤確認）"}
 MARKET_NAME = {"us": "美股", "tw": "台股"}
 
 
@@ -86,6 +86,20 @@ def build_blocks(market, quotes):
     return cards, table, '<div class="sparks">\n%s\n    </div>' % sparks
 
 
+def extended_digest(snaps):
+    """US 23x5 extended-hours snapshot lines. Stale points (source lagging the
+    overnight sessions) and errors are dropped; returns [] when nothing is
+    presentable so the caller omits the block entirely."""
+    lines = []
+    for sym, v in snaps.items():
+        if "error" in v or v.get("stale"):
+            continue
+        lines.append("%s %s：%s（vs 常規收盤 %+.2f%%）%s，截至美東 %s" % (
+            sym, v.get("name", ""), fmt(v.get("last")), v.get("pct_vs_close") or 0,
+            v.get("phase", ""), v.get("time_et", "?")))
+    return lines
+
+
 def data_digest(market, d):
     lines = []
     for sym, v in d["quotes"].items():
@@ -111,6 +125,14 @@ def data_digest(market, d):
             month = fq.get("month") or []
             tail = "、".join("%s %s億" % (r["date"][5:], "{:,.0f}".format(r["turnover_ntd_1e8"])) for r in month[-4:] if r.get("turnover_ntd_1e8"))
             lines.append("FMTQIK 今日列尚未發布（官方日統計晚間更新）；近幾日成交值：%s" % (tail or "無資料"))
+    if market == "tw" and d.get("us_overnight"):
+        ext = extended_digest(d["us_overnight"])
+        if ext:
+            lines.append("【美股夜盤（23×5 延長時段）近即時，薄流動性】%s" % "；".join(ext))
+    if market == "us" and d.get("extended"):
+        ext = extended_digest(d["extended"])
+        if ext:
+            lines.append("【延長時段（盤後／夜盤）近即時，薄流動性】%s" % "；".join(ext))
     return "\n".join(lines)
 
 
@@ -152,8 +174,13 @@ WATCH_EXTRA = {
            "系列記憶的 tw-t86／tw-margin／tw-futures 常規記錄是前一交易日定案數據（21:50 籌碼 run 入帳並自動結案），應納入籌碼敘事。"
            "open_items 中屬「今晚數據即可驗證」的檢驗項，topic 必須使用 tw-t86（法人現貨買賣超）／tw-margin（融資券）／tw-futures（外資台指期淨部位）——"
            "21:50 籌碼 run 會以當晚定案數據把該類 [待查] 自動結案，因此 text 要寫成可機驗的明確條件（如『外資賣超是否較前日擴大』、『投信連買是否中斷』），不要混入無數據源的子問題。"
-           "官股行庫護盤目前無自動分點數據：相關推論須標明「分點口徑代理，非官方認定」，topic 不得用上述三個籌碼代號。"),
-    "us": "",
+           "官股行庫護盤目前無自動分點數據：相關推論須標明「分點口徑代理，非官方認定」，topic 不得用上述三個籌碼代號。"
+           "若【市場數據】含「美股夜盤（23×5 延長時段）」區：那是台北日間運行的美股官方隔夜盤近即時報價（自 2026-12-06 上路，每日僅休台北 09:00–10:00），"
+           "可在收盤解讀或連動段落引用其方向與台積電 ADR 溢價差情境，但必須註明「夜盤薄流動性、價差寬」，且絕不可稱之為『美股收盤』。"),
+    "us": ("美股自 2026-12-06（美東）起實施 23×5 延長交易（每日僅休美東 20:00–21:00，週末休市）："
+           "本報告的「收盤」一律指常規時段 16:00 定盤——它仍是流動性與定價的錨，標題與內文請以「常規時段收盤」表述。"
+           "若【市場數據】含「延長時段（盤後／夜盤）」區：那是盤後近即時報價，流動性薄、價差寬、大型機構初期不參與，"
+           "引用時必須註明「延長時段薄流動性」，不得與常規收盤混寫或相加平均。"),
 }
 
 
