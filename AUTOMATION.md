@@ -9,7 +9,7 @@
 |---|---|---|
 | [tw-report.yml](.github/workflows/tw-report.yml) | 週一至週五 13:43 | 台股 13:30 收盤＋13:33 定盤後 |
 | [us-report.yml](.github/workflows/us-report.yml) | 週二至週六 05:33 | 美股收盤（冬令台北 05:00／夏令 04:00 之後） |
-| [tw-chips.yml](.github/workflows/tw-chips.yml) | 週一至週五 21:50 | 台股籌碼（三大法人＋資券）靜默寫入系列記憶 |
+| [tw-chips.yml](.github/workflows/tw-chips.yml) | 週一至週五 21:50 | 台股籌碼（三大法人＋資券＋外資期貨部位）靜默寫入系列記憶並自動結案 |
 
 - **唯一觸發**：外部 cron-job.org → `workflow_dispatch` API。GitHub Actions
   `schedule` 備用已於 0.2.7 全數移除——2026-11-11..17 實測延遲 3.6~14.8 小時、
@@ -67,16 +67,34 @@
 
 ## 籌碼補完（tw-chips）
 
-21:50（台北）的靜默 run：`fetch_chips.py` 抓證交所三大法人買賣金額（BFI82U）與融資融券
-餘額（MI_MARGN）定案值，以 `routine` 記錄（topic `tw-t86`／`tw-margin`，附 `session_date`
-防重）寫入 `data/state.jsonl` 後直接 commit——**不產報告頁、不呼 LLM**。隔日 13:43 的台股
-報告經【系列記憶】讀到前一日籌碼，解讀與待查結案由該次生成完成（當日數據依然禁填，誠實
-條款不變）。失敗照樣開 `automation-failure` Issue。端點有大小寫／新舊路徑陷阱（BFI82U
-大寫走 rwd/、MI_MARGN 走舊式 exchangeReport/，其餘變體皆 404），改動前先讀
-fetch_chips.py 頂部註記。同日重跑自動跳過（`duplicate: true`）；補抓舊日用
-`--date YYYYMMDD`。外部 21:50 觸發於 2026-11-17 才補上（先前誤設 13:43 與台股報告同時段，
-一律被時間守衛攔下；21:50 的 GitHub 備用又全數延遲到隔日清晨被擋——0.2.6 上線後籌碼記憶
-實際上從未成功寫入過，`data/state.jsonl` 裡的 `tw-t86` 皆為 open 佔位項）。
+21:50（台北）的靜默 run：`fetch_chips.py` 抓三個定案來源並寫入 `data/state.jsonl`
+（`routine` 記錄，附 `session_date` 防重）——**不產報告頁、不呼 LLM**：
+
+| topic | 來源 | 內容 |
+|---|---|---|
+| `tw-t86` | 證交所 BFI82U | 三大法人買賣超（外資／投信／自營商／合計） |
+| `tw-margin` | 證交所 MI_MARGN | 融資融券餘額與增減 |
+| `tw-futures` | 台期所 OpenAPI | 外資台指期（TX）與小台（MTX）淨部位口數 |
+
+0.2.11 起，21:50 run 會**自動結案**迴路：13:43 報告寫下的檢驗型 [待查]（topic
+`tw-t86`／`tw-margin`／`tw-futures`）由 `state_store.auto_resolve_topics()` 以當晚定案
+數據直接 append `resolved`（同 id latest-wins，結案文含當日值＋前一日值）——過去這類
+執行緒仰賴隔日 LLM「自願回頭」結案，實證從未發生、全數 21 天逾期。生成端 prompt（
+WATCH_EXTRA）已要求檢驗型 open_items 使用上述 topic 並寫成可機驗條件。
+
+失敗語意（0.2.11）：全來源對該日回「無資料」＝非交易日 → `ok=false
+reason=not_trading_day` **exit 0**（假日靜默，不再誤開 Issue）；部分來源失敗 → 已到手的
+記錄照常 append 並 commit（yml 的 commit 步驟 `if: always()`）、`reason=partial:…`
+exit 1 開 Issue（issue 文會指名缺的來源）；全部失敗 → 同樣 exit 1。同日重跑自動跳過
+（`duplicate: true`）；補抓舊日用 `--date YYYYMMDD`。
+
+端點陷阱（改動前先讀 fetch_chips.py 頂部註記）：BFI82U 大寫走 rwd/、MI_MARGN 走舊式
+exchangeReport/，其餘變體皆 404；台期所 OpenAPI **必須帶 `/v1/` 前綴**（無前綴一律 302
+回首頁），`queryDate` 為 `YYYY-MM-DD`，查無該日時回傳最新一日資料（腳本以此判假日）。
+歷史註記：外部 21:50 觸發於 2026-11-17 才補上（先前誤設 13:43 被時間守衛攔下、GitHub
+備用又全數延遲被擋——0.2.6 上線後籌碼記憶實際上從未成功寫入過，`tw-t86` 皆為 open 佔位
+項）；證交所「個股券商分點」免驗證碼 JSON 端點（BFTSI）已於 2026 下線，官股分點指紋暫無
+官方自動來源。
 
 ## 秘鑰與設定
 

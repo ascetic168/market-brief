@@ -52,7 +52,10 @@ jobs:
         run: python scripts/fetch_chips.py | tee /tmp/chips_verdict.txt
 
       - name: Commit and push
-        if: steps.guard.outputs.skip != 'true'
+        # always(): a partial fetch (some sources failed, exit 1) still commits
+        # whatever routine records / auto-resolutions were appended before the
+        # alert issue fires.
+        if: always() && steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +70,7 @@ jobs:
         with:
           script: |
             const title = `automation failure: TW chip supplement`;
-            const body = `Run failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nCheck the logs; the fetch_chips verdict JSON names the failing source (BFI82U / MI_MARGN).`;
+            const body = `Run failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nCheck the logs; the fetch_chips verdict JSON names the failing source (BFI82U / MI_MARGN / TAIFEX openapi). Records already appended before the failure are still committed.`;
             const existing = await github.rest.issues.listForRepo({...context.repo, state: "open", labels: "automation-failure"});
             if (existing.data.some(i => i.title === title)) {
               await github.rest.issues.createComment({...context.repo, issue_number: existing.data.find(i => i.title === title).number, body});

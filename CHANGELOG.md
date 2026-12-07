@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.11] - 2026-12-07
+
+### Added
+
+- tw-chips now also fetches foreign net futures positions from the TAIFEX
+  OpenAPI (`/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate`,
+  no key; the `/v1/` prefix is mandatory — bare calls 302 to the portal root)
+  as routine topic `tw-futures`: foreign net OI on Taiex futures (TX) and
+  mini-Taiex (MTX). This is the data behind the recurring "外資台指期空單"
+  open threads that previously had no source and could never be verified.
+- Evening verification loop closed: `state_store.auto_resolve_topics()` makes
+  the 21:50 run auto-resolve open threads on `tw-t86` / `tw-margin` /
+  `tw-futures` whose question predates the evidence (created <= session_date),
+  appending a deterministic `resolved` record per thread (same id,
+  latest-wins) with tonight's finals plus the previous day's. Before this,
+  those threads waited for the next 13:43 LLM to revisit them — which it
+  never did — and all died at the 21-day expiry (8× tw-t86, 4× tw-futures,
+  2× tw-margin open with zero resolutions in the file at time of writing).
+- gen_report_cloud WATCH_EXTRA: chips-verifiable open_items must use the
+  chips topics with machine-checkable wording; 護盤/官股 items are excluded
+  (no automated branch-level source) and must keep the 「分點口徑代理」label.
+
+### Changed
+
+- Holiday handling in tw-chips: when every source reports no data for the
+  date (TWSE "沒有符合條件的資料", TAIFEX serving another session), the run
+  exits 0 with `reason=not_trading_day` instead of opening a false
+  automation-failure issue on TW holidays.
+- Partial source failures no longer lose the data that did arrive: records
+  are appended and still committed (workflow commit step now `if: always()`)
+  while the run exits 1 with `reason=partial:<topics>` so the alert issue
+  names the missing source.
+- AUTOMATION.md 籌碼補完 section rewritten for the three-source / auto-resolve
+  design; CONTEXT.md honesty clause updated accordingly.
+
 ## [0.2.10] - 2026-11-20
 
 ### Added

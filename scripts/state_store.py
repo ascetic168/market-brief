@@ -125,6 +125,30 @@ def append_records(path, records):
     return len(records)
 
 
+def auto_resolve_topics(path, topic, text, data_date=None, today=None):
+    """Auto-close open threads on `topic` that this evidence can answer: every
+    open record whose created date <= data_date (never answer a question dated
+    after the evidence). Appends one resolved record per thread — same id,
+    latest-wins — so the thread is formally closed even though the next 13:43
+    LLM never looks at it. Returns the list of resolved thread ids."""
+    today = today or _today_tpe()
+    data_date = data_date or today
+    latest = latest_map(load_records(path))
+    ids = [rid for rid, r in latest.items()
+           if r.get("status") == "open" and r.get("topic") == topic
+           and (r.get("created") or today)[:10] <= data_date]
+    if not ids:
+        return []
+    recs = []
+    for rid in ids:
+        rec = make_record("resolved", topic, text, today=today,
+                          existing_ids=tuple(latest.keys()))
+        rec["id"] = rid  # same thread; latest-wins supersedes the question
+        recs.append(rec)
+    append_records(path, recs)
+    return ids
+
+
 def prune_state(path, today=None, write=True):
     """Expire open threads past their deadline, then drop threads fully past
     their life. Returns (latest_map after pruning+markers, newly_expired list).
