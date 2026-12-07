@@ -48,9 +48,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `tw-futures` whose question predates the evidence (created <= session_date),
   appending a deterministic `resolved` record per thread (same id,
   latest-wins) with tonight's finals plus the previous day's. Before this,
-  those threads waited for the next 13:43 LLM to revisit them — which it
-  never did — and all died at the 21-day expiry (8× tw-t86, 4× tw-futures,
-  2× tw-margin open with zero resolutions in the file at time of writing).
+  those threads relied on the next 13:43 LLM revisiting them — which happened
+  only occasionally (3 LLM-side resolutions vs 17 chips threads still open,
+  incl. 10× tw-t86 / 5× tw-futures / 2× tw-margin, as of the 2026-12-04 data).
 - gen_report_cloud WATCH_EXTRA: chips-verifiable open_items must use the
   chips topics with machine-checkable wording; 護盤/官股 items are excluded
   (no automated branch-level source) and must keep the 「分點口徑代理」label.
