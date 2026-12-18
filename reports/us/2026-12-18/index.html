@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>三連紅收復七千三：三巫日量能放大，VIX 暴跌回17的風險偏好重置（2026-12-18）</title>
+<style>
+  :root{
+    --primary:#496573; --accent:#a22c40; --text:#151617; --muted:#757c7f;
+    --bg:#f4f5f5; --card:#ffffff; --stripe:#eaeced; --border:#c7d3d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--bg);color:var(--text);
+       font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+       font-size:16px;line-height:1.7}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:3px solid var(--primary);padding-bottom:14px;margin-bottom:22px}
+  .kicker{color:var(--muted);font-size:.85rem;letter-spacing:.25em;font-weight:600}
+  h1{font-size:1.9rem;margin:.2em 0 .3em;color:var(--primary);line-height:1.3}
+  .meta{color:var(--muted);font-size:.9rem}
+  .summary{background:var(--card);border-left:5px solid var(--accent);padding:14px 18px;
+           margin:18px 0 8px;font-size:1rem}
+  section{margin-top:34px}
+  h2{font-size:1.3rem;color:var(--primary);border-left:5px solid var(--primary);
+     padding-left:10px;margin:0 0 12px}
+  p{margin:.5em 0}
+  .cards{display:flex;gap:14px;flex-wrap:wrap}
+  .card{flex:1 1 220px;background:var(--card);border:1px solid var(--border);
+        border-top:4px solid var(--primary);padding:14px 16px;text-align:center}
+  .card-label{color:var(--muted);font-size:.9rem;font-weight:600}
+  .card-sym{color:var(--muted);font-size:.78rem;font-weight:400;margin-left:6px}
+  .card-num{font-size:1.85rem;font-weight:700;color:var(--text);margin:.1em 0}
+  .card-chg{font-size:1.05rem;font-weight:700}
+  .card-range{color:var(--muted);font-size:.8rem;margin-top:.3em}
+  table{width:100%;border-collapse:collapse;background:var(--card);margin:10px 0 4px;
+        font-size:.95rem}
+  th{background:var(--primary);color:#fff;padding:9px 10px;font-weight:600;text-align:center}
+  td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:nth-child(even){background:var(--stripe)}
+  .c-name{font-weight:700}
+  .c-sym{color:var(--muted);font-size:.8rem;font-weight:400;margin-left:8px}
+  .c-group{color:var(--muted);font-size:.85rem;text-align:center}
+  .c-num{text-align:right;font-variant-numeric:tabular-nums}
+  .caption{color:var(--muted);font-size:.82rem;text-align:center;margin:4px 0 0}
+  .sparks{display:grid;grid-template-columns:1fr;gap:14px}
+  .spark-card{background:var(--card);border:1px solid var(--border);padding:12px 16px 8px}
+  .spark-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+  .spark-title{font-weight:700;color:var(--primary)}
+  .spark-now{font-size:1.05rem;font-variant-numeric:tabular-nums}
+  svg{width:100%;height:auto;display:block}
+  .svghi{font-size:12px;fill:var(--text);font-weight:700}
+  .svglo{font-size:12px;fill:var(--muted)}
+  .spark-foot{color:var(--muted);font-size:.8rem;margin-top:4px}
+  ul,ol{padding-left:1.4em;margin:.4em 0}
+  li{margin:.45em 0}
+  .up{color:#c0392b}.down{color:#1e7a46}
+  .quotebox{background:var(--card);border-left:4px solid var(--accent);padding:12px 16px;margin:14px 0}
+  .quotebox .attr{color:var(--muted);font-size:.85rem;margin-top:6px}
+  table.stage td:first-child{font-weight:700;white-space:nowrap}
+  table.stage td:nth-child(3){white-space:nowrap}
+  .note{background:var(--stripe);border:1px dashed var(--border);padding:10px 14px;
+        color:var(--muted);font-size:.88rem;margin:12px 0}
+  .src li{font-size:.9rem;color:var(--muted)}
+  .src a{color:var(--primary);word-break:break-all}
+  footer{margin-top:40px;border-top:1px solid var(--border);padding-top:14px;
+         color:var(--muted);font-size:.85rem}
+  @page{size:A4;margin:13mm 11mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    section{break-before:page}
+    section.first{break-before:auto}
+    section:last-of-type{break-before:auto}
+    header{break-inside:avoid}
+    .summary{break-inside:avoid}
+    .card,.spark-card,table{break-inside:avoid}
+    .sparks{break-inside:avoid}
+    footer{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">經濟循環研究 · 收盤快報 CLOSING BRIEF</div>
+  <h1>三連紅收復七千三：三巫日量能放大，VIX 暴跌回17的風險偏好重置</h1>
+  <div class="meta">美股常規時段收盤定案（美東 2026-12-18 16:00）｜資料來源：官方定案數據（Yahoo Finance；台股＝證交所 FMTQIK／MIS，走勢圖 Yahoo Finance）＋當日新聞彙整（Google/Bing News）</div>
+  <div class="summary">
+<b>一句話結論：</b>美股連續第三天收紅，S&P 500 <b class="up">+1.46%</b> 收 7,301.33、Nasdaq <b class="up">+1.92%</b>、道瓊 <b class="up">+1.23%</b> 重返 49,574，量能同步放大（S&P 約 67 億股），適逢約 7.6 兆美元的三巫到期日（Coinpaper 報導），軋空與期貨展倉助漲結構明顯。MU 財報後補跌 <b class="down">-6.22%</b>、費半僅 <b class="up">+0.14%</b>，與大盤強彈形成「指數漲、二線 AI 記帳」的分化；VIX 暴跌 <b class="down">-14.67%</b> 收 17.39，恐慌快速出清，但 10 年期殖利率守住 4.98% 高檔、逼近 5% 心理關，反彈的利率天花板仍未解除。結構上，本波屬泡沫修正後段的多空換手急升段，能否站穩 7,300 上方是三連紅轉為趨勢修復的檢驗線。
+  </div>
+</header>
+
+<section class="first">
+  <h2>一、收盤快照</h2>
+  三大指數連三紅，道瓊單日大漲逾 600 點收復 49,500；個股分化劇烈：TSLA、PLTR、CRWV 領漲，MU 財報後重挫。<b class="up">紅漲、<b class="down">綠跌</b>（台灣慣例）。</b>
+<div class="cards">
+
+      <div class="card">
+        <div class="card-label">S&P 500 <span class="card-sym">GSPC</span></div>
+        <div class="card-num">7,301.33</div>
+        <div class="card-chg" style="color:#c0392b">+1.46%　+104.73</div>
+        <div class="card-range">全日 7,181.06 – 7,317.13</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Nasdaq Composite <span class="card-sym">IXIC</span></div>
+        <div class="card-num">24,888.18</div>
+        <div class="card-chg" style="color:#c0392b">+1.92%　+468.00</div>
+        <div class="card-range">全日 24,312.74 – 24,897.03</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">費城半導體 <span class="card-sym">SOX</span></div>
+        <div class="card-num">10,194.41</div>
+        <div class="card-chg" style="color:#c0392b">+0.14%　+14.38</div>
+        <div class="card-range">全日 9,844.50 – 10,210.64</div>
+      </div>
+  </div>
+
+  <table>
+    <thead><tr><th>標的</th><th>類別</th><th>收盤</th><th>漲跌幅</th><th>漲跌</th><th>全日區間</th><th>成交量</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c-name">S&P 500<span class="c-sym">GSPC</span></td>
+        <td class="c-group">指數</td>
+        <td class="c-num">7,301.33</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+1.46%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+104.73</td>
+        <td class="c-num">7,181.06 – 7,317.13</td>
+        <td class="c-num">6,712,165,000</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Nasdaq Composite<span class="c-sym">IXIC</span></td>
+        <td class="c-group">指數</td>
+        <td class="c-num">24,888.18</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+1.92%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+468.00</td>
+        <td class="c-num">24,312.74 – 24,897.03</td>
+        <td class="c-num">12,517,225,000</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Dow Jones<span class="c-sym">DJI</span></td>
+        <td class="c-group">指數</td>
+        <td class="c-num">49,574.63</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+1.23%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+600.84</td>
+        <td class="c-num">49,019.63 – 49,850.11</td>
+        <td class="c-num">1,230,430,977</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">費城半導體<span class="c-sym">SOX</span></td>
+        <td class="c-group">指數</td>
+        <td class="c-num">10,194.41</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.14%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+14.38</td>
+        <td class="c-num">9,844.50 – 10,210.64</td>
+        <td class="c-num">—</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">VIX 恐慌指數<span class="c-sym">VIX</span></td>
+        <td class="c-group">總體</td>
+        <td class="c-num">17.39</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-14.67%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-2.99</td>
+        <td class="c-num">17.15 – 21.19</td>
+        <td class="c-num">—</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">美債10年殖利率<span class="c-sym">TNX</span></td>
+        <td class="c-group">總體</td>
+        <td class="c-num">4.98</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.16%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+0.01</td>
+        <td class="c-num">4.97 – 4.99</td>
+        <td class="c-num">—</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Nvidia<span class="c-sym">NVDA</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">141.22</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+2.50%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+3.45</td>
+        <td class="c-num">134.57 – 141.72</td>
+        <td class="c-num">345,269,639</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Broadcom<span class="c-sym">AVGO</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">391.05</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.51%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+2.00</td>
+        <td class="c-num">381.96 – 395.00</td>
+        <td class="c-num">98,096,513</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Palantir<span class="c-sym">PLTR</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">204.26</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+4.86%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+9.46</td>
+        <td class="c-num">194.15 – 206.32</td>
+        <td class="c-num">41,148,061</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Micron<span class="c-sym">MU</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">806.37</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-6.22%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-53.44</td>
+        <td class="c-num">764.38 – 812.70</td>
+        <td class="c-num">68,140,283</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Oracle<span class="c-sym">ORCL</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">120.46</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.37%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+0.45</td>
+        <td class="c-num">118.64 – 121.46</td>
+        <td class="c-num">42,418,989</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">CoreWeave<span class="c-sym">CRWV</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">55.51</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+7.56%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+3.90</td>
+        <td class="c-num">50.44 – 55.84</td>
+        <td class="c-num">93,944,789</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">Tesla<span class="c-sym">TSLA</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">393.33</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+4.60%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+17.30</td>
+        <td class="c-num">374.59 – 393.82</td>
+        <td class="c-num">54,019,503</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">台積電ADR<span class="c-sym">TSM</span></td>
+        <td class="c-group">AI／個股</td>
+        <td class="c-num">355.06</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-0.56%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-2.01</td>
+        <td class="c-num">348.32 – 357.78</td>
+        <td class="c-num">12,961,119</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">表 1：美股主要指數與標的收盤行情（紅漲／綠跌；資料：Yahoo Finance 定案數據）</p>
+</section>
+
+<section>
+  <h2>二、全日走勢</h2>
+  <div class="sparks">
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">S&P 500 <span class="card-sym">GSPC</span></span>
+        <span class="spark-now" style="color:#c0392b">收 7,301.33　<b>+1.46%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="S&P 500 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,110.0 18.7,102.2 27.4,92.4 36.2,86.9 44.9,86.2 53.6,91.3 62.3,93.0 71.0,86.5 79.7,83.8 88.5,79.0 97.2,66.1 105.9,63.9 114.6,72.7 123.3,59.2 132.1,55.9 140.8,47.0 149.5,45.0 158.2,39.7 166.9,39.8 175.6,32.8 184.4,30.7 193.1,34.1 201.8,30.0 210.5,27.1 219.2,23.1 227.9,21.5 236.7,17.4 245.4,12.6 254.1,12.3 262.8,17.3 271.5,11.5 280.3,19.0 289.0,14.1 297.7,13.3 306.4,10.0 315.1,12.0 323.8,16.0 332.6,19.0 341.3,22.7 350.0,28.2 358.7,32.2 367.4,30.4 376.2,27.2 384.9,29.5 393.6,30.6 402.3,27.6 411.0,29.1 419.7,26.0 428.5,24.5 437.2,29.4 445.9,25.8 454.6,25.8 463.3,25.5 472.1,21.7 480.8,23.8 489.5,25.2 498.2,28.0 506.9,27.9 515.6,29.8 524.4,26.8 533.1,28.5 541.8,26.5 550.5,23.1 559.2,22.9 567.9,20.0 576.7,17.5 585.4,18.8 594.1,19.7 602.8,21.4 611.5,25.7 620.3,26.2 629.0,23.6 637.7,20.6 646.4,20.6 655.1,21.4 663.8,24.4 672.6,21.0 681.3,19.9 690.0,21.1 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,110.0 18.7,102.2 27.4,92.4 36.2,86.9 44.9,86.2 53.6,91.3 62.3,93.0 71.0,86.5 79.7,83.8 88.5,79.0 97.2,66.1 105.9,63.9 114.6,72.7 123.3,59.2 132.1,55.9 140.8,47.0 149.5,45.0 158.2,39.7 166.9,39.8 175.6,32.8 184.4,30.7 193.1,34.1 201.8,30.0 210.5,27.1 219.2,23.1 227.9,21.5 236.7,17.4 245.4,12.6 254.1,12.3 262.8,17.3 271.5,11.5 280.3,19.0 289.0,14.1 297.7,13.3 306.4,10.0 315.1,12.0 323.8,16.0 332.6,19.0 341.3,22.7 350.0,28.2 358.7,32.2 367.4,30.4 376.2,27.2 384.9,29.5 393.6,30.6 402.3,27.6 411.0,29.1 419.7,26.0 428.5,24.5 437.2,29.4 445.9,25.8 454.6,25.8 463.3,25.5 472.1,21.7 480.8,23.8 489.5,25.2 498.2,28.0 506.9,27.9 515.6,29.8 524.4,26.8 533.1,28.5 541.8,26.5 550.5,23.1 559.2,22.9 567.9,20.0 576.7,17.5 585.4,18.8 594.1,19.7 602.8,21.4 611.5,25.7 620.3,26.2 629.0,23.6 637.7,20.6 646.4,20.6 655.1,21.4 663.8,24.4 672.6,21.0 681.3,19.9 690.0,21.1" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="21.1" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">7,315.13</text>
+        <text x="10" y="118" class="svglo">7,191.29</text>
+      </svg>
+      <div class="spark-foot">09:30–16:00 美東 · 全日區間 7,181.06 – 7,317.13</div>
+    </div>
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">Nasdaq Composite <span class="card-sym">IXIC</span></span>
+        <span class="spark-now" style="color:#c0392b">收 24,888.18　<b>+1.92%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="Nasdaq Composite 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,110.0 18.7,98.4 27.4,87.4 36.2,83.6 44.9,85.0 53.6,92.1 62.3,93.3 71.0,90.3 79.7,86.7 88.5,81.6 97.2,65.5 105.9,64.7 114.6,75.8 123.3,63.0 132.1,61.2 140.8,53.1 149.5,51.1 158.2,51.6 166.9,49.9 175.6,43.2 184.4,40.5 193.1,43.7 201.8,40.7 210.5,39.2 219.2,36.0 227.9,34.3 236.7,30.8 245.4,26.5 254.1,26.3 262.8,30.6 271.5,24.3 280.3,31.4 289.0,26.5 297.7,25.4 306.4,21.2 315.1,23.8 323.8,25.7 332.6,26.5 341.3,29.1 350.0,34.6 358.7,37.4 367.4,36.6 376.2,33.1 384.9,34.1 393.6,33.9 402.3,31.0 411.0,31.8 419.7,29.1 428.5,28.0 437.2,32.6 445.9,28.8 454.6,28.9 463.3,27.8 472.1,25.5 480.8,26.6 489.5,26.9 498.2,28.3 506.9,27.5 515.6,28.9 524.4,25.8 533.1,27.5 541.8,26.8 550.5,24.7 559.2,24.1 567.9,21.7 576.7,19.8 585.4,19.6 594.1,20.4 602.8,21.8 611.5,23.9 620.3,26.0 629.0,22.5 637.7,20.4 646.4,20.5 655.1,21.7 663.8,23.2 672.6,15.5 681.3,10.4 690.0,10.0 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,110.0 18.7,98.4 27.4,87.4 36.2,83.6 44.9,85.0 53.6,92.1 62.3,93.3 71.0,90.3 79.7,86.7 88.5,81.6 97.2,65.5 105.9,64.7 114.6,75.8 123.3,63.0 132.1,61.2 140.8,53.1 149.5,51.1 158.2,51.6 166.9,49.9 175.6,43.2 184.4,40.5 193.1,43.7 201.8,40.7 210.5,39.2 219.2,36.0 227.9,34.3 236.7,30.8 245.4,26.5 254.1,26.3 262.8,30.6 271.5,24.3 280.3,31.4 289.0,26.5 297.7,25.4 306.4,21.2 315.1,23.8 323.8,25.7 332.6,26.5 341.3,29.1 350.0,34.6 358.7,37.4 367.4,36.6 376.2,33.1 384.9,34.1 393.6,33.9 402.3,31.0 411.0,31.8 419.7,29.1 428.5,28.0 437.2,32.6 445.9,28.8 454.6,28.9 463.3,27.8 472.1,25.5 480.8,26.6 489.5,26.9 498.2,28.3 506.9,27.5 515.6,28.9 524.4,25.8 533.1,27.5 541.8,26.8 550.5,24.7 559.2,24.1 567.9,21.7 576.7,19.8 585.4,19.6 594.1,20.4 602.8,21.8 611.5,23.9 620.3,26.0 629.0,22.5 637.7,20.4 646.4,20.5 655.1,21.7 663.8,23.2 672.6,15.5 681.3,10.4 690.0,10.0" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="10.0" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">24,888.18</text>
+        <text x="10" y="118" class="svglo">24,341.21</text>
+      </svg>
+      <div class="spark-foot">09:30–16:00 美東 · 全日區間 24,312.74 – 24,897.03</div>
+    </div>
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">Nvidia <span class="card-sym">NVDA</span></span>
+        <span class="spark-now" style="color:#c0392b">收 141.22　<b>+2.50%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="Nvidia 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,96.8 18.7,93.7 27.4,90.4 36.2,103.1 44.9,103.9 53.6,100.0 62.3,104.1 71.0,105.6 79.7,107.4 88.5,110.0 97.2,93.4 105.9,90.6 114.6,101.4 123.3,88.9 132.1,86.5 140.8,85.3 149.5,81.5 158.2,84.7 166.9,84.0 175.6,72.0 184.4,70.9 193.1,71.7 201.8,75.5 210.5,72.3 219.2,64.6 227.9,65.3 236.7,65.3 245.4,58.7 254.1,56.1 262.8,59.0 271.5,46.0 280.3,52.1 289.0,46.5 297.7,38.1 306.4,37.1 315.1,39.3 323.8,35.8 332.6,36.3 341.3,41.6 350.0,45.9 358.7,49.8 367.4,51.0 376.2,46.5 384.9,47.3 393.6,45.0 402.3,42.9 411.0,43.9 419.7,44.0 428.5,43.4 437.2,48.0 445.9,46.2 454.6,48.3 463.3,47.5 472.1,43.2 480.8,44.9 489.5,47.8 498.2,50.3 506.9,50.6 515.6,49.0 524.4,43.4 533.1,43.6 541.8,43.4 550.5,41.1 559.2,40.6 567.9,37.8 576.7,31.7 585.4,28.6 594.1,26.3 602.8,27.3 611.5,33.0 620.3,30.9 629.0,28.6 637.7,28.4 646.4,30.1 655.1,32.4 663.8,32.0 672.6,22.5 681.3,10.0 690.0,10.2 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,96.8 18.7,93.7 27.4,90.4 36.2,103.1 44.9,103.9 53.6,100.0 62.3,104.1 71.0,105.6 79.7,107.4 88.5,110.0 97.2,93.4 105.9,90.6 114.6,101.4 123.3,88.9 132.1,86.5 140.8,85.3 149.5,81.5 158.2,84.7 166.9,84.0 175.6,72.0 184.4,70.9 193.1,71.7 201.8,75.5 210.5,72.3 219.2,64.6 227.9,65.3 236.7,65.3 245.4,58.7 254.1,56.1 262.8,59.0 271.5,46.0 280.3,52.1 289.0,46.5 297.7,38.1 306.4,37.1 315.1,39.3 323.8,35.8 332.6,36.3 341.3,41.6 350.0,45.9 358.7,49.8 367.4,51.0 376.2,46.5 384.9,47.3 393.6,45.0 402.3,42.9 411.0,43.9 419.7,44.0 428.5,43.4 437.2,48.0 445.9,46.2 454.6,48.3 463.3,47.5 472.1,43.2 480.8,44.9 489.5,47.8 498.2,50.3 506.9,50.6 515.6,49.0 524.4,43.4 533.1,43.6 541.8,43.4 550.5,41.1 559.2,40.6 567.9,37.8 576.7,31.7 585.4,28.6 594.1,26.3 602.8,27.3 611.5,33.0 620.3,30.9 629.0,28.6 637.7,28.4 646.4,30.1 655.1,32.4 663.8,32.0 672.6,22.5 681.3,10.0 690.0,10.2" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="10.2" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">141.23</text>
+        <text x="10" y="118" class="svglo">135.15</text>
+      </svg>
+      <div class="spark-foot">09:30–16:00 美東 · 全日區間 134.57 – 141.72</div>
+    </div>
+    </div>
+S&P 500 全日 7,181.06–7,317.13，開低後一路走高、尾盤站上 7,300，三巫日的期貨展倉與軋空讓漲勢全程未見明顯回吐；VIX 自盤中 21.19 一路收斂至 17.39，急升急降的泡沫後段波動簽名（Dalio 框架）持續上演——這次是往下方向的脈衝。
+</section>
+
+<section>
+  <h2>三、收盤解讀：三巫軋空日的量價背書與 MU 的冷水</h2>
+  <ul>
+<li><b>三巫日放大軋空力道，連三紅首次同步放量。</b>約 7.6 兆美元選擇權到期（Coinpaper，2026-12-18）疊加空單回補，道瓊 +600 點、Nasdaq +1.92%，且三大指數量能同步放大——前兩日反彈若屬薄量誘多，今日放量收紅至少給了反彈結構第一份量價背書。但 S3 創辦人指出 NVDA、CRWV 空頭已自此波 AI 回檔獲利了結（Stocktwits 報導），軋空燃料正在消耗，推論，非實證：後續動能需買盤接手而非空單供給。</li>
+<li><b>MU 財報行情一日遊，capex 地板論的實證被打了問號。</b>MU 前一日財報後大漲，今日卻 <b class="down">-6.22%</b> 收 806.37，TradingNEWS 盤前即以「Micron Fades」為標題示警——HBM 訂單好消息被「先漲完」的估值吸收，與 20261218-03 追蹤項的兩種假設（實證 vs 軋空回補）對照，後者權重上升。費半全日僅 <b class="up">+0.14%</b>，在 Nasdaq +1.92% 的日子里近乎原地，說明本波大盤反彈由指數權值與非半導體成長股（TSLA +4.60%、PLTR +4.86%、CRWV +7.56%）承接，而非 AI 晶片鏈的基本面再定價。</li>
+<li><b>VIX -14.67% 收 17.39：恐慌出清速度本身就是訊號。</b>指數三連紅、VIX 從 12 月高檔一路壓回 17 區，波動急升急降的「泡沫後段簽名」（Dalio 框架）在下行方向再次出現。這不代表修正結束——2022 年經驗統計顯示護盤與政策反彈後常有再探底——但至少說明強制去槓桿與保證金追繳的賣壓段暫告一段落。</li>
+<li><b>殖利率 4.98% 貼著 5% 心理關，反彈的天花板仍在。</b>10 年期殖利率今日收 4.98、全日 4.97–4.99，風險偏好重置與無風險利率上行的拉鋸未解：若 FOMC 前觸 5%，本波反彈的估值容忍度（Grantham 框架：變的是估值承受度，非需求敘事）將再受壓。</li>
+</ul>
+</section>
+
+<section>
+  <h2>四、名家框架印證：反彈的性質之辨</h2>
+  <ul>
+<li><b>Dalio（泡沫後段波動簽名）：</b>12 月以來 VIX 與指數的急升急降（單日 -2%、次日 +3%、再 +1.5%）正是經典泡沫臨界後段的雙向巨震——多空換手未出清，方向訊號要等波動收斂後才可信。</li>
+<li><b>Grantham（估值承受度）：</b>MU 的「財報好、股價殺」是最乾淨的示範：需求與 HBM 訂單敘事完好，變的是市場願意給的倍數。Yardeni 維持 S&P 7,500 年度目標並期待聖誕行情（Stocktwits，2026-12-18），多頭框架與熊市框架正在同一組數據上各自成立。</li>
+<li><b>Slok（AI 債務溫度計）：</b>NVDA 170 億美元融資安排的結構與用途仍未完全揭露（Nasdaq.com 報導，系列脈絡追蹤中），反彈日不妨礙這條導火線溫度計的後續驗證。</li>
+</ul>
+</section>
+
+<section>
+  <h2>五、對台股的連動</h2>
+  <ul>
+<li><b>台積電 ADR -0.56% 收 355.06，與大盤三連紅背離。</b>ADR 弱於費半與 Nasdaq，對下週一台股權值的定價傳導偏中性偏負；台股現處 39,000 第一防線下緣攻防（系列脈絡），美股若能在 7,300 上方續穩，對台股守住 39,000 是必要非充分條件。</li>
+<li><b>MU 補跌對台灣記憶體與 AI 供應鏈的訊號偏謹慎。</b>費半僅 +0.14% 的停滯，意謂台股 AI 權值群下周開盤缺乏新的向上定價錨，反彈能否延續更多取決於外資台指期空單是否回補（追蹤中）。</li>
+</ul>
+</section>
+
+<section>
+  <h2>六、觀察清單</h2>
+  <ol>
+<li>S&P 500 能否連續第四天收紅並站穩 7,300 上方；跌破 7,181（今日低點）則反彈衰竭假說重啟。</li>
+<li>VIX 能否在 17 區持續收斂；若再衝上 21（今日盤中高）表示三巫後倉位調整尚未結束。</li>
+<li>10 年期殖利率是否觸及 5% 心理關（追蹤項 20261218-05），對 FOMC 前的估值壓縮效應。</li>
+<li>NVDA 盤後 140.68（延長時段薄流動性，僅供參考）能否守住 141 常規收盤價，以及 170 億美元融資安排揭露進度（追蹤項 20261218-04）。</li>
+<li>MU -6.22% 是否引發記憶體與二線 AI 板塊的第二輪補跌、與大盤分化是否收斂。</li>
+<li>費半能否在量能配合下重新站上 10,200（今日盤中高）而非僅指數型反彈。</li>
+<li>追蹤逾時結案：感恩節後 NVDA 141.17 低點與 S&P 7,000 關守否的傳導驗證（20261127-05）；VIX 恐慌脈衝模式追蹤（20261126-06）；PCE 數據反應（20261126-03）；新台幣 33 元貶勢（20261125-11）；MU/CRWV 補跌擴散（20261125-06）；S&P 修正底確認（20261124-05）；黃仁勳監管尾部風險（20261124-03）。</li>
+</ol>
+</section>
+
+<section>
+  <h2>七、資料來源</h2>
+  <ul class="src">
+<li>Yahoo Finance：美股各指數與個股 2026-12-18 常規時段收盤定案數據、全日區間與量能、近月日K、延長時段近即時報價。</li>
+<li>Coinpaper（2026-12-18）：7.6 兆美元三巫到期日與大盤走勢報導。</li>
+<li>Stocktwits（2026-12-18）：Yardeni 維持 S&P 7,500 目標、S3 創辦人談 NVDA/CRWV 空頭獲利。</li>
+<li>TradingNEWS（2026-12-17、12-18）：NVDA 財報前 AI 晶片需求報導、MU 盤前轉弱觀察。</li>
+<li>CNBC／Investopedia（2026-12-17）：前一日三大指數大漲與 AI 反彈結構。</li>
+<li>Nasdaq.com（系列脈絡）：NVDA 170 億美元融資安排報導。</li>
+<li>系列脈絡：台股階段防線表、名家框架、泡沫修正敘事背景。</li>
+</ul>
+</section>
+
+<footer>
+本報告為 2026-12-18 美股常規時段收盤定案數據；不構成投資建議。<br/>本報告不構成投資建議；由雲端管線自動生成（GitHub Actions＋glm-5.3-flash），生成時間：台北時間 2026-12-19 05:33。
+</footer>
+
+</div>
+</body>
+</html>
