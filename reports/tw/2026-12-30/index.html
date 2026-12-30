@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>台積電領軍叩關三萬九：封關反彈的量縮背離（2026-12-30）</title>
+<style>
+  :root{
+    --primary:#496573; --accent:#a22c40; --text:#151617; --muted:#757c7f;
+    --bg:#f4f5f5; --card:#ffffff; --stripe:#eaeced; --border:#c7d3d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--bg);color:var(--text);
+       font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+       font-size:16px;line-height:1.7}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:3px solid var(--primary);padding-bottom:14px;margin-bottom:22px}
+  .kicker{color:var(--muted);font-size:.85rem;letter-spacing:.25em;font-weight:600}
+  h1{font-size:1.9rem;margin:.2em 0 .3em;color:var(--primary);line-height:1.3}
+  .meta{color:var(--muted);font-size:.9rem}
+  .summary{background:var(--card);border-left:5px solid var(--accent);padding:14px 18px;
+           margin:18px 0 8px;font-size:1rem}
+  section{margin-top:34px}
+  h2{font-size:1.3rem;color:var(--primary);border-left:5px solid var(--primary);
+     padding-left:10px;margin:0 0 12px}
+  p{margin:.5em 0}
+  .cards{display:flex;gap:14px;flex-wrap:wrap}
+  .card{flex:1 1 220px;background:var(--card);border:1px solid var(--border);
+        border-top:4px solid var(--primary);padding:14px 16px;text-align:center}
+  .card-label{color:var(--muted);font-size:.9rem;font-weight:600}
+  .card-sym{color:var(--muted);font-size:.78rem;font-weight:400;margin-left:6px}
+  .card-num{font-size:1.85rem;font-weight:700;color:var(--text);margin:.1em 0}
+  .card-chg{font-size:1.05rem;font-weight:700}
+  .card-range{color:var(--muted);font-size:.8rem;margin-top:.3em}
+  table{width:100%;border-collapse:collapse;background:var(--card);margin:10px 0 4px;
+        font-size:.95rem}
+  th{background:var(--primary);color:#fff;padding:9px 10px;font-weight:600;text-align:center}
+  td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:nth-child(even){background:var(--stripe)}
+  .c-name{font-weight:700}
+  .c-sym{color:var(--muted);font-size:.8rem;font-weight:400;margin-left:8px}
+  .c-group{color:var(--muted);font-size:.85rem;text-align:center}
+  .c-num{text-align:right;font-variant-numeric:tabular-nums}
+  .caption{color:var(--muted);font-size:.82rem;text-align:center;margin:4px 0 0}
+  .sparks{display:grid;grid-template-columns:1fr;gap:14px}
+  .spark-card{background:var(--card);border:1px solid var(--border);padding:12px 16px 8px}
+  .spark-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+  .spark-title{font-weight:700;color:var(--primary)}
+  .spark-now{font-size:1.05rem;font-variant-numeric:tabular-nums}
+  svg{width:100%;height:auto;display:block}
+  .svghi{font-size:12px;fill:var(--text);font-weight:700}
+  .svglo{font-size:12px;fill:var(--muted)}
+  .spark-foot{color:var(--muted);font-size:.8rem;margin-top:4px}
+  ul,ol{padding-left:1.4em;margin:.4em 0}
+  li{margin:.45em 0}
+  .up{color:#c0392b}.down{color:#1e7a46}
+  .quotebox{background:var(--card);border-left:4px solid var(--accent);padding:12px 16px;margin:14px 0}
+  .quotebox .attr{color:var(--muted);font-size:.85rem;margin-top:6px}
+  table.stage td:first-child{font-weight:700;white-space:nowrap}
+  table.stage td:nth-child(3){white-space:nowrap}
+  .note{background:var(--stripe);border:1px dashed var(--border);padding:10px 14px;
+        color:var(--muted);font-size:.88rem;margin:12px 0}
+  .src li{font-size:.9rem;color:var(--muted)}
+  .src a{color:var(--primary);word-break:break-all}
+  footer{margin-top:40px;border-top:1px solid var(--border);padding-top:14px;
+         color:var(--muted);font-size:.85rem}
+  @page{size:A4;margin:13mm 11mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    section{break-before:page}
+    section.first{break-before:auto}
+    section:last-of-type{break-before:auto}
+    header{break-inside:avoid}
+    .summary{break-inside:avoid}
+    .card,.spark-card,table{break-inside:avoid}
+    .sparks{break-inside:avoid}
+    footer{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">經濟循環研究 · 收盤快報 CLOSING BRIEF</div>
+  <h1>台積電領軍叩關三萬九：封關反彈的量縮背離</h1>
+  <div class="meta">台股收盤定案：2026-12-30（台北 13:30 收盤、13:33 定盤確認）｜資料來源：官方定案數據（台股＝證交所 FMTQIK／MIS，美股＝Yahoo Finance，走勢圖 Yahoo Finance）＋當日新聞彙整</div>
+  <div class="summary">
+<b>一句話結論：</b>台股開低後由台積電（+1.64%）與聯發科（+1.22%）點火翻紅，加權指數收 <b class="up">39,075.91（+301.47、+0.78%）</b>，盤中最高 39,122.56，正式站上 39,000、抵達第一防線區間上緣。不過結構上呈「權值獨強」：電子上游（鴻海 -1.53%、台達電 -0.91%、聯電 -0.94%、日月光 -1.15%）普遍收黑，且 FMTQIK 日統計尚未發布、近三日成交值連續量縮（12-29 約 5,452 億，初步值），延續昨（12-29）媒體點出的「量縮加空」背離——外資現貨連四買之際，台指期淨空單再破十萬口（今周刊／理財周刊報導，今由 21:50 籌碼 run 定案）。反彈尚未通過量價與期貨雙重檢驗，封關站穩與否是元月行情起點的關鍵。
+  </div>
+</header>
+
+<section class="first">
+  <h2>一、收盤快照</h2>
+  台股開低跌約 55 點（NOWNEWS報導台積電早盤一度跌 5 元），隨後權值股接力翻紅，終場收復 39,000 關卡。
+<div class="cards">
+
+      <div class="card">
+        <div class="card-label">發行量加權指數 <span class="card-sym">TWII</span></div>
+        <div class="card-num">39,075.91</div>
+        <div class="card-chg" style="color:#c0392b">+0.78%　+301.47</div>
+        <div class="card-range">全日 38,373.31 – 39,122.56</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">台積電 <span class="card-sym">2330</span></div>
+        <div class="card-num">2,175.00</div>
+        <div class="card-chg" style="color:#c0392b">+1.64%　+35.00</div>
+        <div class="card-range">全日 2,130.00 – 2,180.00</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">元大台灣50 <span class="card-sym">0050</span></div>
+        <div class="card-num">91.50</div>
+        <div class="card-chg" style="color:#c0392b">+0.77%　+0.70</div>
+        <div class="card-range">全日 89.80 – 91.70</div>
+      </div>
+  </div>
+
+  <table>
+    <thead><tr><th>標的</th><th>類別</th><th>收盤</th><th>漲跌幅</th><th>漲跌</th><th>全日區間</th><th>成交量</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c-name">發行量加權指數<span class="c-sym">TWII</span></td>
+        <td class="c-group">指數</td>
+        <td class="c-num">39,075.91</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.78%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+301.47</td>
+        <td class="c-num">38,373.31 – 39,122.56</td>
+        <td class="c-num">—</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">元大台灣50<span class="c-sym">0050</span></td>
+        <td class="c-group">ETF</td>
+        <td class="c-num">91.50</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+0.77%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+0.70</td>
+        <td class="c-num">89.80 – 91.70</td>
+        <td class="c-num">74,782,345</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">台積電<span class="c-sym">2330</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">2,175.00</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+1.64%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+35.00</td>
+        <td class="c-num">2,130.00 – 2,180.00</td>
+        <td class="c-num">12,157,720</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">聯發科<span class="c-sym">2454</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">3,720.00</td>
+        <td class="c-num" style="color:#c0392b"><span style="white-space:nowrap"><b>+1.22%</b></span></td>
+        <td class="c-num" style="color:#c0392b">+45.00</td>
+        <td class="c-num">3,620.00 – 3,720.00</td>
+        <td class="c-num">3,035,732</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">鴻海<span class="c-sym">2317</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">225.50</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-1.53%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-3.50</td>
+        <td class="c-num">224.00 – 227.50</td>
+        <td class="c-num">13,324,023</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">台達電<span class="c-sym">2308</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">1,090.00</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-0.91%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-10.00</td>
+        <td class="c-num">1,060.00 – 1,105.00</td>
+        <td class="c-num">6,267,157</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">聯電<span class="c-sym">2303</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">84.00</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-0.94%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-0.80</td>
+        <td class="c-num">82.80 – 84.40</td>
+        <td class="c-num">31,487,517</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">日月光投控<span class="c-sym">3711</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">514.00</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-1.15%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-6.00</td>
+        <td class="c-num">503.00 – 516.00</td>
+        <td class="c-num">6,954,962</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">光寶科<span class="c-sym">2301</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">226.00</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-1.74%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-4.00</td>
+        <td class="c-num">224.00 – 230.00</td>
+        <td class="c-num">11,205,662</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">緯創<span class="c-sym">3231</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">149.50</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-0.99%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-1.50</td>
+        <td class="c-num">147.00 – 149.50</td>
+        <td class="c-num">15,160,924</td>
+      </tr>
+
+      <tr>
+        <td class="c-name">聯詠<span class="c-sym">3034</span></td>
+        <td class="c-group">權值股</td>
+        <td class="c-num">439.50</td>
+        <td class="c-num" style="color:#1e7a46"><span style="white-space:nowrap"><b>-1.90%</b></span></td>
+        <td class="c-num" style="color:#1e7a46">-8.50</td>
+        <td class="c-num">438.00 – 451.00</td>
+        <td class="c-num">814,315</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">表 1：台股主要指數與標的收盤行情（紅漲／綠跌；資料：證交所 FMTQIK／MIS 定案數據，走勢圖 Yahoo Finance）</p>
+</section>
+
+<section>
+  <h2>二、全日走勢</h2>
+  <div class="sparks">
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">發行量加權指數 <span class="card-sym">TWII</span></span>
+        <span class="spark-now" style="color:#c0392b">收 39,075.91　<b>+0.78%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="發行量加權指數 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,101.1 23.1,94.4 36.2,99.2 49.2,94.7 62.3,105.5 75.4,110.0 88.5,93.5 101.5,86.9 114.6,69.8 127.7,71.9 140.8,73.8 153.8,78.4 166.9,81.3 180.0,82.2 193.1,81.6 206.2,90.2 219.2,81.5 232.3,84.4 245.4,75.2 258.5,67.9 271.5,62.9 284.6,70.6 297.7,76.5 310.8,75.9 323.8,71.5 336.9,58.9 350.0,41.5 363.1,54.3 376.2,54.1 389.2,51.1 402.3,55.9 415.4,55.9 428.5,53.3 441.5,54.8 454.6,60.2 467.7,60.8 480.8,63.5 493.8,59.5 506.9,54.6 520.0,49.1 533.1,52.7 546.2,48.4 559.2,59.2 572.3,58.6 585.4,54.6 598.5,58.2 611.5,60.7 624.6,54.9 637.7,34.4 650.8,25.3 663.8,10.0 676.9,11.6 690.0,10.4 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,101.1 23.1,94.4 36.2,99.2 49.2,94.7 62.3,105.5 75.4,110.0 88.5,93.5 101.5,86.9 114.6,69.8 127.7,71.9 140.8,73.8 153.8,78.4 166.9,81.3 180.0,82.2 193.1,81.6 206.2,90.2 219.2,81.5 232.3,84.4 245.4,75.2 258.5,67.9 271.5,62.9 284.6,70.6 297.7,76.5 310.8,75.9 323.8,71.5 336.9,58.9 350.0,41.5 363.1,54.3 376.2,54.1 389.2,51.1 402.3,55.9 415.4,55.9 428.5,53.3 441.5,54.8 454.6,60.2 467.7,60.8 480.8,63.5 493.8,59.5 506.9,54.6 520.0,49.1 533.1,52.7 546.2,48.4 559.2,59.2 572.3,58.6 585.4,54.6 598.5,58.2 611.5,60.7 624.6,54.9 637.7,34.4 650.8,25.3 663.8,10.0 676.9,11.6 690.0,10.4" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="10.4" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">39,078.93</text>
+        <text x="10" y="118" class="svglo">38,407.44</text>
+      </svg>
+      <div class="spark-foot">09:00–13:30 台北 · 全日區間 38,373.31 – 39,122.56</div>
+    </div>
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">台積電 <span class="card-sym">2330</span></span>
+        <span class="spark-now" style="color:#c0392b">收 2,175.00　<b>+1.64%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="台積電 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,110.0 23.1,98.9 36.2,98.9 49.2,87.8 62.3,98.9 75.4,110.0 88.5,98.9 101.5,87.8 114.6,76.7 127.7,87.8 140.8,87.8 153.8,87.8 166.9,87.8 180.0,87.8 193.1,76.7 206.2,87.8 219.2,76.7 232.3,87.8 245.4,76.7 258.5,65.6 271.5,65.6 284.6,76.7 297.7,76.7 310.8,76.7 323.8,65.6 336.9,65.6 350.0,43.3 363.1,54.4 376.2,65.6 389.2,43.3 402.3,54.4 415.4,54.4 428.5,54.4 441.5,54.4 454.6,54.4 467.7,54.4 480.8,65.6 493.8,54.4 506.9,54.4 520.0,43.3 533.1,54.4 546.2,43.3 559.2,54.4 572.3,54.4 585.4,43.3 598.5,43.3 611.5,43.3 624.6,43.3 637.7,32.2 650.8,21.1 663.8,10.0 676.9,10.0 690.0,10.0 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,110.0 23.1,98.9 36.2,98.9 49.2,87.8 62.3,98.9 75.4,110.0 88.5,98.9 101.5,87.8 114.6,76.7 127.7,87.8 140.8,87.8 153.8,87.8 166.9,87.8 180.0,87.8 193.1,76.7 206.2,87.8 219.2,76.7 232.3,87.8 245.4,76.7 258.5,65.6 271.5,65.6 284.6,76.7 297.7,76.7 310.8,76.7 323.8,65.6 336.9,65.6 350.0,43.3 363.1,54.4 376.2,65.6 389.2,43.3 402.3,54.4 415.4,54.4 428.5,54.4 441.5,54.4 454.6,54.4 467.7,54.4 480.8,65.6 493.8,54.4 506.9,54.4 520.0,43.3 533.1,54.4 546.2,43.3 559.2,54.4 572.3,54.4 585.4,43.3 598.5,43.3 611.5,43.3 624.6,43.3 637.7,32.2 650.8,21.1 663.8,10.0 676.9,10.0 690.0,10.0" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="10.0" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">2,175.00</text>
+        <text x="10" y="118" class="svglo">2,130.00</text>
+      </svg>
+      <div class="spark-foot">09:00–13:30 台北 · 全日區間 2,130.00 – 2,180.00</div>
+    </div>
+
+    <div class="spark-card">
+      <div class="spark-head"><span class="spark-title">聯發科 <span class="card-sym">2454</span></span>
+        <span class="spark-now" style="color:#c0392b">收 3,720.00　<b>+1.22%</b></span></div>
+      <svg viewBox="0 0 700 120" preserveAspectRatio="none" role="img" aria-label="聯發科 全日走勢">
+        <path d="M 10.0 110.0 L 10.0,90.0 23.1,95.0 36.2,90.0 49.2,100.0 62.3,100.0 75.4,110.0 88.5,85.0 101.5,80.0 114.6,60.0 127.7,45.0 140.8,45.0 153.8,55.0 166.9,50.0 180.0,55.0 193.1,55.0 206.2,65.0 219.2,60.0 232.3,55.0 245.4,55.0 258.5,50.0 271.5,45.0 284.6,45.0 297.7,60.0 310.8,55.0 323.8,40.0 336.9,30.0 350.0,30.0 363.1,35.0 376.2,35.0 389.2,35.0 402.3,40.0 415.4,35.0 428.5,30.0 441.5,35.0 454.6,40.0 467.7,40.0 480.8,45.0 493.8,40.0 506.9,30.0 520.0,30.0 533.1,30.0 546.2,40.0 559.2,35.0 572.3,35.0 585.4,40.0 598.5,45.0 611.5,40.0 624.6,40.0 637.7,30.0 650.8,25.0 663.8,15.0 676.9,20.0 690.0,10.0 L 690.0 110.0 Z" fill="rgba(73,101,117,0.10)" stroke="none"/>
+        <polyline points="10.0,90.0 23.1,95.0 36.2,90.0 49.2,100.0 62.3,100.0 75.4,110.0 88.5,85.0 101.5,80.0 114.6,60.0 127.7,45.0 140.8,45.0 153.8,55.0 166.9,50.0 180.0,55.0 193.1,55.0 206.2,65.0 219.2,60.0 232.3,55.0 245.4,55.0 258.5,50.0 271.5,45.0 284.6,45.0 297.7,60.0 310.8,55.0 323.8,40.0 336.9,30.0 350.0,30.0 363.1,35.0 376.2,35.0 389.2,35.0 402.3,40.0 415.4,35.0 428.5,30.0 441.5,35.0 454.6,40.0 467.7,40.0 480.8,45.0 493.8,40.0 506.9,30.0 520.0,30.0 533.1,30.0 546.2,40.0 559.2,35.0 572.3,35.0 585.4,40.0 598.5,45.0 611.5,40.0 624.6,40.0 637.7,30.0 650.8,25.0 663.8,15.0 676.9,20.0 690.0,10.0" fill="none" stroke="#496573" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="690.0" cy="10.0" r="4" fill="#c0392b"/>
+        <text x="10" y="13" class="svghi">3,720.00</text>
+        <text x="10" y="118" class="svglo">3,620.00</text>
+      </svg>
+      <div class="spark-foot">09:00–13:30 台北 · 全日區間 3,620.00 – 3,720.00</div>
+    </div>
+    </div>
+日 K 序列顯示 12-23 低點 37,271 之後連續四日反彈（12-24 → 12-28 → 12-29 → 12-30），今日已收復 12-21 高點附近的 39,000 台；惟反彈期間成交值自 12-23 約 7,330 億逐日降至 12-29 約 5,452 億（初步值），量價背離是本段反彈最大的內部瑕疵。
+</section>
+
+<section>
+  <h2>三、收盤解讀：權值獨強的反彈與期現貨背離</h2>
+  <ul>
+<li><b>外資「現買期空」的矛盾延續：</b>昨（12-29）外資現貨連四買、法人買超 378.41 億（鉅亨網、TVBS），但今周刊、理財周刊均點名外資台指期淨空單「再破 10 萬口」——這是典型避險／試單並行的部位結構，顯示外資對反彈的持續性仍保留退路。今日此背離是收斂或擴張，由今晚定案數據檢驗（推論，非實證）。</li>
+<li><b>大權值雙引擎、二線補跌：</b>今日台積電 +1.64%、聯發科 +1.22% 撐住指數，但鴻海、台達電、日月光、聯電、光寶科（-1.74%）、緯創（-0.99%）齊黑——指數上漲由少數權值驅動，與昨日「漲勢擴散至中小型股」（聚財網）的方向出現反轉，暗示反彈進入選股化階段而非全面修復。</li>
+<li><b>量縮反彈的歷史教訓：</b>近四日成交值持續遞減（12-29 僅約 5,452 億，初步值），12-23 暴跌後的 V 型回升若無量能回補，參照 2022 年護盤後「反彈再探底」的經驗統計路徑，仍有二次回測風險；12-28 低點 37,208 仍是多空分水嶺。</li>
+<li><b>ADR 折價下的低開高收：</b>昨夜台積電 ADR 收 342.59 美元、跌 1.56%（富聯網），今晨現貨開低符合連動邏輯；但盤中自 2,130 拉升至 2,180 收 2,175，本地買盤逆 ADR 折價走強，或反映外資現貨回補潮（Yahoo新聞：一週買超逾 704 億）對權值核心的集中加碼（推論，非實證）。</li>
+</ul>
+</section>
+
+<section>
+  <h2>四、階段防線現況</h2>
+  <p>指數收 39,075.91，距 10/6 高點 49,968.92 回撤約 -21.8%，自第二防線下方收復至第一防線區間上緣，但尚未脫離修正格局。</p>
+<table class="stage">
+<tr><th>階段</th><th>指數區間</th><th>距 10/6 高點</th><th>依據</th><th>現況（12-30）</th></tr>
+<tr><td>① 第一防線</td><td>39,000–40,000</td><td>-20%～-21%</td><td>4 萬整數關＋年線</td><td>今日收 39,075，首度收進區間；站穩與否待 12/31 封關確認</td></tr>
+<tr><td>② 第二防線</td><td>36,000–37,000</td><td>-26%～-28%</td><td>杜金龍「36,000 門檻」＋61.8% 回檔</td><td>12-23 低點 37,271 未觸及，暫列備援</td></tr>
+<tr><td>③ 第三防線</td><td>30,000–34,000</td><td>-32%～-40%</td><td>謝金河×杜金龍「34,000 點之問」＋78.6% 回檔</td><td>距離尚遠</td></tr>
+<tr><td>④ 極端熊市</td><td>22,000</td><td>約 -56%</td><td>瑞銀熊市情境</td><td>未觸發</td></tr>
+</table>
+</section>
+
+<section>
+  <h2>五、觀察清單</h2>
+  <ol>
+<li><b>今晚證交所三大法人（T86）：</b>外資是否延續連四買並擴大買超，或因 39,000 關卡轉為調節——現貨買超縮減即為背離訊號強化。</li>
+<li><b>外資台指期淨空單：</b>媒體報導「再破 10 萬口」後，今晚定案是否確認擴張（避險升溫）或自高檔回補收斂（背離收斂）。</li>
+<li><b>融資融券變化：</b>12-23 暴跌後的反彈四日，融資是否回補過快（散戶追高）或維持低檔（籌碼相對乾淨）。</li>
+<li><b>12/31 封關日：</b>能否收在 39,000 之上、並守住 12-28 低點 37,208——封關收盤水準直接定調元月行情起點。</li>
+<li><b>成交值能否回升：</b>反彈四日量縮至約 5,452 億（初步值），封關日若續低於 6,000 億則量價背離未解。</li>
+<li><b>隔夜美股連動：</b>10 年期殖利率若上破 5.1%（12-29 收 5.06%、日高 5.08%），及 MU 領跌的記憶體/HBM 補跌是否擴散至 AVGO/ORCL 等 AI 基建鏈，將壓抑台股電子封關士氣。</li>
+<li><b>年度籌碼總帳：</b>外資全年賣超 3.4 兆創紀錄而指數大漲三成（媒體年終回顧），封關後「誰在買」的結構（投信／內資／官股）將主導元月走勢。</li>
+</ol>
+</section>
+
+<section>
+  <h2>六、資料來源</h2>
+  <ul class="src">
+<li>台股加權指數、個股收盤定案數據：證交所 MIS／Yahoo Finance（2026-12-30）</li>
+<li>近月日 K 與成交值（FMTQIK，12-29 前定案、12-30 尚未發布）：證交所</li>
+<li>台股 ADR：富聯網（2026-12-29）：台積電 ADR 收 342.59 美元、-1.56%</li>
+<li>鉅亨網（2026-12-29）：外資加碼 224 億、三大法人買超 378.41 億</li>
+<li>今周刊（2026-12-29）：外資連 4 買、期貨空單再破 10 萬口</li>
+<li>理財周刊（2026-12-30）：量縮加空反差、外資期貨空單破十萬口</li>
+<li>聚財網（2026-12-29）：漲勢擴散至中小型股、現貨與期貨配置分歧</li>
+<li>Yahoo新聞（2026-12-29）：外資一週買超逾 704 億</li>
+<li>NOWNEWS／LINE TODAY（2026-12-30）：台股開低跌 55 點、台積電報 2,135 元</li>
+<li>自由財經（2026-12-30）：台股盤中翻紅、權值股點火</li>
+<li>媒體年終回顧（2026-12-29）：外資全年賣超 3.4 兆創紀錄、台股大漲三成</li>
+<li>台股階段防線表：系列脈絡（名家觀點彙整）</li>
+</ul>
+</section>
+
+<footer>
+本報告為 2026-12-30 台股收盤定案數據；不構成投資建議。<br/>本報告不構成投資建議；由雲端管線自動生成（GitHub Actions＋glm-5.3-flash），生成時間：台北時間 2026-12-30 13:43。
+</footer>
+
+</div>
+</body>
+</html>
